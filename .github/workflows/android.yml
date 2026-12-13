@@ -3,7 +3,7 @@ name: Build JARVIS AI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "feature/jarvis-command-upgrade" ]
   workflow_dispatch:
 
 jobs:
