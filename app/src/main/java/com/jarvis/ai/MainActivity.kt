@@ -10,7 +10,6 @@ import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.AlarmClock
-import android.provider.CalendarContract
 import android.provider.SearchManager
 import android.provider.Settings
 import android.speech.RecognitionListener
@@ -305,8 +304,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             containsAny(command, "maps", "google maps", "మ్యాప్స్", "मैप्स") -> openApp("com.google.android.apps.maps", "Google Maps")
             containsAny(command, "gmail", "జిమెయిల్", "जीमेल") -> openApp("com.google.android.gm", "Gmail")
             containsAny(command, "telegram", "టెలిగ్రామ్", "टेलीग्राम") -> openApp("org.telegram.messenger", "Telegram")
-            containsAny(command, "calculator", "క్యాలిక్యులేటర్", "कैलकुलेटर") ->
-                openSystemScreen(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALCULATOR).action!!, "Opening calculator")
+            containsAny(command, "calculator", "క్యాలిక్యులేటర్", "कैलकुलेटर") -> openCalculator()
             command.startsWith("search for ") || command.startsWith("google ") ||
                 command.startsWith("find ") || command.startsWith("సెర్చ్ ") || command.startsWith("खोजो ") -> {
                 val query = command.substringAfter("search for ", command.substringAfter("google ", command.substringAfter("find ", command.substringAfter("సెర్చ్ ", command.substringAfter("खोजो ", "")))))
@@ -351,6 +349,19 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         } catch (_: Exception) {
             respond("I couldn't open $appName.")
         }
+    }
+
+    private fun openCalculator() {
+        val packages = listOf("com.google.android.calculator", "com.android.calculator2")
+        for (packageName in packages) {
+            val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
+            if (launchIntent != null) {
+                respond("Opening calculator")
+                startActivity(launchIntent)
+                return
+            }
+        }
+        respond("A calculator app was not found.")
     }
 
     private fun searchWeb(query: String) {
