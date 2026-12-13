@@ -2,7 +2,7 @@ name: Build JARVIS AI
 
 on:
   push:
-    branches: [ "main", "feature/jarvis-command-upgrade" ]
+    branches: [ "main", "feature/jarvis-command-upgrade", "feature/assistant-core-v2" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
